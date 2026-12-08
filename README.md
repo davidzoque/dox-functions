@@ -62,7 +62,7 @@ Con ella no se ejecuta ningún snippet, sin necesidad de iniciar sesión. Entra,
 
 ## Actualizaciones automáticas
 
-Incluye [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) apuntando a las **releases** de este repositorio (público), así que **no requiere configuración ni token**: las actualizaciones aparecen en la pantalla normal de plugins de WordPress.
+Incluye [Plugin Update Checker](https://github.com/YahnisElsts/plugin-update-checker) leyendo el archivo `info.json` que el workflow adjunta a cada **release** de este repositorio (público), así que **no requiere configuración ni token**: las actualizaciones aparecen en la pantalla normal de plugins de WordPress. Ese archivo se descarga desde github.com y no cuenta contra el límite de peticiones por hora de la API de GitHub.
 
 ## Licencia
 

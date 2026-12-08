@@ -4,7 +4,7 @@ Tags: code snippets, php, functions, doxstudio
 Requires at least: 5.5
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 
 Administra funciones de PHP y scripts del sitio (píxeles, Analytics) con un panel visual con la marca Dox Studio.
@@ -63,6 +63,9 @@ Al desinstalar el plugin, tus funciones **se conservan** en la base de datos (so
 `define( 'DOX_FUNCTIONS_REMOVE_DATA', true );`
 
 == Changelog ==
+
+= 1.4.2 =
+* Cambio interno: las actualizaciones se leen de un archivo estático adjunto a cada release de GitHub (`info.json`) y ya no de la API de GitHub. Así comprobar actualizaciones bajo demanda no choca con el límite de peticiones por hora de GitHub, que comparten todas las webs de un mismo servidor. Si el repositorio fuera privado ya no sirve el token `DOX_FUNCTIONS_GITHUB_TOKEN`; el repositorio es público y no hace falta.
 
 = 1.4.1 =
 * Seguridad: los snippets HTML piden el permiso `unfiltered_html`, como cualquier script publicado en WordPress. Sin él (por ejemplo con `DISALLOW_UNFILTERED_HTML`) no se pueden guardar, importar, duplicar ni activar, y el editor enseña la tarjeta del tipo HTML desactivada con el motivo.

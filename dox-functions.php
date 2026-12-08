@@ -3,7 +3,7 @@
  * Plugin Name: Dox Functions
  * Plugin URI:  https://doxstudio.com
  * Description: Administra funciones de PHP y scripts del sitio (píxeles, Analytics, verificaciones) con un panel visual. Activa o desactiva cada uno con un clic, sin tocar functions.php.
- * Version:     1.4.1
+ * Version:     1.4.2
  * Author:      Dox Studio
  * Author URI:  https://doxstudio.com
  * License:     GPL-2.0+
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DOX_FUNCTIONS_VERSION', '1.4.1' );
+define( 'DOX_FUNCTIONS_VERSION', '1.4.2' );
 define( 'DOX_FUNCTIONS_FILE', __FILE__ );
 define( 'DOX_FUNCTIONS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DOX_FUNCTIONS_URL', plugin_dir_url( __FILE__ ) );
@@ -43,23 +43,18 @@ register_deactivation_hook( __FILE__, array( 'Dox_Functions', 'deactivate' ) );
 add_action( 'plugins_loaded', array( 'Dox_Functions', 'instance' ) );
 
 // ─── Auto-actualizaciones desde GitHub (Plugin Update Checker) ────────────────
-// El plugin se actualiza desde las releases del repo de GitHub, no desde
-// WordPress.org. Para repos privados, define el token en wp-config.php:
-//     define( 'DOX_FUNCTIONS_GITHUB_TOKEN', 'github_pat_xxxxxxxx' );
-// (fine-grained PAT con permiso de solo lectura de "Contents" sobre el repo)
+// El plugin lee un info.json estático que el workflow adjunta a cada release.
+// Esa descarga sale de github.com y no cuenta contra el límite de 60 peticiones
+// por hora de la API REST de GitHub, que se agotaría con muchas webs en la misma
+// IP. La ruta larga hace que PUC use el modo JSON y no el modo GitHub. El slug no
+// cambia, así que la opción guardada external_updates-dox-functions se conserva.
 $dox_functions_puc = DOX_FUNCTIONS_DIR . 'vendor/plugin-update-checker/plugin-update-checker.php';
 if ( file_exists( $dox_functions_puc ) ) {
 	require_once $dox_functions_puc;
 
 	$dox_functions_update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-		'https://github.com/davidzoque/dox-functions/',
+		'https://github.com/davidzoque/dox-functions/releases/latest/download/info.json',
 		__FILE__,
 		'dox-functions'
 	);
-	$dox_functions_update_checker->setBranch( 'main' );
-	// Usa el ZIP limpio que el workflow de GitHub Actions adjunta a cada release
-	$dox_functions_update_checker->getVcsApi()->enableReleaseAssets();
-	if ( defined( 'DOX_FUNCTIONS_GITHUB_TOKEN' ) && DOX_FUNCTIONS_GITHUB_TOKEN ) {
-		$dox_functions_update_checker->setAuthentication( DOX_FUNCTIONS_GITHUB_TOKEN );
-	}
 }
